@@ -8,9 +8,9 @@ use smithay_client_toolkit::{
     delegate_registry,
     output::OutputState,
     reexports::{
-        calloop::{self, channel::Sender, EventLoop},
+        calloop::{self, EventLoop, channel::Sender},
         calloop_wayland_source::WaylandSource,
-        client::{globals::registry_queue_init, Connection},
+        client::{Connection, globals::registry_queue_init},
     },
     registry::{ProvidesRegistryState, RegistryState},
     registry_handlers,
@@ -20,16 +20,18 @@ use smithay_client_toolkit::{
 pub mod foreign_toplevel_manager;
 mod input_handler;
 pub mod input_region;
+mod keyboard;
 pub mod layer_shell;
 mod output_handler;
 pub mod session_lock;
 mod surface_handler;
 
 pub mod prelude {
+    pub use super::keyboard::*;
+    pub use crate::WaylandPlugin;
     pub use crate::input_region::InputRegion;
     pub use crate::layer_shell::{LayerShellSettings, LayerShellWindowSize};
     pub use crate::session_lock::{SessionLockEvent, SessionLockWindow};
-    pub use crate::WaylandPlugin;
     pub use smithay_client_toolkit::shell::wlr_layer::{Anchor, KeyboardInteractivity, Layer};
 }
 
